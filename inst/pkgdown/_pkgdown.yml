@@ -47,6 +47,8 @@ navbar:
         href: https://www.rwhite.no/pbn/
       - text: "plnr — plan & fan out analyses"
         href: https://www.rwhite.no/plnr/
+      - text: "writeit — results and blocks for a paper"
+        href: https://www.rwhite.no/writeit/
       - text: ---------
       - text: "rwhite.no"
         href: https://www.rwhite.no/
@@ -65,4 +67,5 @@ footer:
         <a href="https://www.rwhite.no/org/">org</a>
         <a href="https://www.rwhite.no/pbn/">pbn</a>
         <a href="https://www.rwhite.no/plnr/">plnr</a>
+        <a href="https://www.rwhite.no/writeit/">writeit</a>
       </nav>
