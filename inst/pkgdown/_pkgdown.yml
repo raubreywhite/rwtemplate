@@ -37,6 +37,8 @@ navbar:
     packages:
       text: "packages"
       menu:
+      - text: "checkit — rule runner for any project"
+        href: https://www.rwhite.no/checkit/
       - text: "cohort — cohort construction with provenance"
         href: https://www.rwhite.no/cohort/
       - text: "org — project paths & structure"
@@ -58,6 +60,7 @@ footer:
     family_strip: >
       <nav class="rw-family" aria-label="rwhite.no packages">
         <a class="rw-family-label" href="https://www.rwhite.no/">rwhite.no ↗</a>
+        <a href="https://www.rwhite.no/checkit/">checkit</a>
         <a href="https://www.rwhite.no/cohort/">cohort</a>
         <a href="https://www.rwhite.no/org/">org</a>
         <a href="https://www.rwhite.no/pbn/">pbn</a>
