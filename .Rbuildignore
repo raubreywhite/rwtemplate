@@ -7,3 +7,4 @@
 ^@eaDir$
 ^.*\.DS_Store$
 ^LICENSE\.md$
+^dev$
