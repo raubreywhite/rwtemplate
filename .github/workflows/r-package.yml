@@ -43,6 +43,12 @@ on:
         description: Extra packages for setup-r-dependencies to install before R CMD check.
         type: string
         default: any::rcmdcheck
+      system-packages:
+        description: >
+          Ubuntu packages to install before R CMD check, separated by spaces,
+          for example libreoffice-writer poppler-utils.
+        type: string
+        default: ""
       cran:
         description: >
           The CRAN mirror to build against. The empty default leaves the
@@ -696,6 +702,15 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
+      - name: Install the system packages
+        if: inputs.system-packages != ''
+        env:
+          SYSTEM_PACKAGES: ${{ inputs.system-packages }}
+        run: |
+          sudo apt-get update
+          # Not quoted, so that each package is a word of its own.
+          sudo apt-get install -y --no-install-recommends $SYSTEM_PACKAGES
 
       # Two mutually exclusive steps, because a with: key cannot be omitted by
       # an expression. The empty cran default leaves setup-r alone.
