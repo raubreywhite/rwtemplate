@@ -1,11 +1,10 @@
 # rwtemplate
 
-Shared **pkgdown house style** for the rwhite.no R packages — Newsreader + Source
-Sans 3 typography, the warm brand-red palette, a light editorial navbar with a
-`packages` switcher, and a common footer. Build it once; every site inherits it.
+The shared pkgdown template uses the rwhite.no colours, navigation bar and footer. A package inherits the design when it rebuilds its site with the updated template.
 
-This package only ships theme assets — it is infrastructure, not a user-facing
-package.
+Articles use one reading column. Newsreader sets the title and prose. Source Sans 3 sets the notes and tables. IBM Plex Mono sets the code. Thin rules separate sections. The source link and table of contents stay available.
+
+Start the first paragraph with **What you’ll learn** and the learning goal. Follow it with any labelled lists of functions. Use a bold label and inline code for the names. The template puts the aim and the lists in a table. Without JavaScript, the original paragraphs remain visible.
 
 ## Use it in a package
 
@@ -70,6 +69,7 @@ inst/pkgdown/
   _pkgdown.yml              navbar + footer structure, fonts, palette + Bootstrap
                             variable overrides (template > bslib)
   extra.scss                custom CSS rules, added after Bootstrap
+  templates/after-body.html     article overview table
   templates/content-home.html   full-width hero + content/sidebar home layout
 ```
 
@@ -79,6 +79,12 @@ inst/pkgdown/
 - **Component styling** (hero, code blocks, reference index, footer strip) →
   `extra.scss` (the `$rw-*` tokens are defined at its top).
 - **Packages menu / footer links** → `_pkgdown.yml` components.
+
+## Article review
+
+The shared workflow shows the [writeit checklist](https://github.com/raubreywhite/writeit/blob/main/skills/tutorial-writing/SKILL.md#review-checklist) in the summary of each package run. It records the source revision. If the checklist is unavailable, the summary links to the source and the job issues a warning.
+
+Reviewers copy the checklist for each article and record evidence. A successful build leaves the editorial review open.
 
 ## Word limits
 

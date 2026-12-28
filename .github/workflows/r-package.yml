@@ -97,6 +97,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Show the shared article review checklist
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=raubreywhite/writeit
+          skill=skills/tutorial-writing/SKILL.md
+          url="https://github.com/$repo/blob"
+          printf '## Review the package articles\n\n' >> "$GITHUB_STEP_SUMMARY"
+          printf 'For each new concept, show the problem before the solution. Check the result on the same example.\n\n' >> "$GITHUB_STEP_SUMMARY"
+          if revision=$(gh api "repos/$repo/commits/main" --jq .sha) &&
+             gh api "repos/$repo/contents/$skill?ref=$revision" -H 'Accept: application/vnd.github.raw+json' > "$RUNNER_TEMP/teaching.md" &&
+             awk '/^## / {show = ($0 == "## Review checklist")} show' "$RUNNER_TEMP/teaching.md" > "$RUNNER_TEMP/review.md" &&
+             grep -q '^- \[ \]' "$RUNNER_TEMP/review.md"; then
+            {
+              printf 'Manual review · [writeit %s](%s/%s/%s#review-checklist)\n\n' "${revision:0:7}" "$url" "$revision" "$skill"
+              cat "$RUNNER_TEMP/review.md"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Could not load the writeit checklist. See the build summary for the manual review link."
+            printf '[Open the writeit review checklist](%s/main/%s#review-checklist)\n' "$url" "$skill" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       # Pinned, not release. This gate must not change its answer because R
       # released a new version.
       - uses: r-lib/actions/setup-r@v2

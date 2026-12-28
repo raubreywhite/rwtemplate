@@ -12,10 +12,10 @@ $rw-ink:      #231c16;   // warm near-black ink
 $rw-red:      #8a1c1c;   // brand red — accents, rules, active states
 $rw-red-dk:   #6f1414;
 $rw-red-br:   #ff6a5e;   // bright accent — hover pops, dark-bg tokens
-$rw-bg:       #ffffff;
-$rw-border:   #e8e1d6;   // warm greige hairline
-$rw-muted:    #6b6157;   // warm grey
-$rw-faint:    #9c9186;
+$rw-bg:       #f5f0e7;
+$rw-border:   #dcceb8;   // warm greige hairline
+$rw-muted:    #54483b;   // warm grey
+$rw-faint:    #6b6157;
 $rw-tint:     #f6e6e2;   // soft red wash — chips / overlines
 $rw-tint-fg:  #8a3a2f;
 $rw-ink-bg:   #231c16;   // code block background (warm near-black)
@@ -30,22 +30,18 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
   font-weight: 600;
   letter-spacing: -.01em;
 }
-// version pill next to the brand
-.navbar .navbar-brand + small,
-.navbar .version {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: .72rem;
-  color: $rw-tint-fg;
-  background: $rw-tint;
-  padding: .15rem .45rem;
-  border-radius: 1rem;
+// pkgdown uses the light Bootstrap navbar regardless of the page palette.
+.navbar {
+  background-color: $rw-ink !important;
+  .navbar-brand + small, .version {
+    font: .75rem "IBM Plex Mono", monospace;
+    color: $rw-border !important;
+  }
+  .navbar-toggler { border-color: $rw-muted; }
+  .navbar-toggler-icon { filter: brightness(0) invert(1); }
+  .active > .nav-link { text-decoration: underline; text-underline-offset: .3em; }
+  .nav-link:focus-visible, .navbar-toggler:focus-visible { outline: 2px solid $rw-bg; }
 }
-// White navbar (override Bootstrap's tinted bg-light) with a hairline divider.
-.navbar { background-color: #fff !important; border-bottom: 1px solid $rw-border; }
-// active / hovered nav links read as red text, not a grey pill
-.navbar .nav-link.active,
-.navbar .nav-link:hover,
-.navbar .nav-link:focus { background: transparent !important; color: $rw-red !important; }
 
 // ── breathing room beneath the fixed navbar + an airier vertical rhythm ──────
 // The navbar is position:fixed (~59px); give page content a clear gap below it
@@ -80,7 +76,7 @@ main h1, main h2, main h3 { letter-spacing: -.01em; }
     font-family: "Newsreader", Georgia, serif;
     font-size: 1.25rem;
     line-height: 1.5;
-    color: #55493d;
+    color: #54483b;
     max-width: 36em;
   }
 }
@@ -94,7 +90,7 @@ main h1, main h2, main h3 { letter-spacing: -.01em; }
 
 // ── code blocks (downlit / pandoc tokens) ──────────────────────────────────
 code {
-  background: #f4efe7;
+  background: rgba($rw-ink, .05);
   color: $rw-ink;
   padding: .12em .4em;
   border-radius: 4px;
@@ -205,8 +201,8 @@ aside {
   margin-top: .9rem;
   .rw-family-label {
     font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
-    color: #b7ab9c; text-decoration: none;
+    font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+    color: $rw-muted; text-decoration: none;
     &:hover { color: $rw-red; }
   }
   a {
@@ -226,7 +222,7 @@ aside {
 // ── hero band ────────────────────────────────────────────────────────────
 .rw-hero {
   display: grid; grid-template-columns: 1fr auto; gap: 2.2rem; align-items: center;
-  border: 1px solid $rw-border; border-radius: .5rem; background: #fff;
+  border: 1px solid $rw-border; border-radius: .5rem; background: $rw-bg;
   padding: 2.4rem 2.6rem; margin: 4.75rem 0 2.4rem;
 }
 .rw-hero-body { min-width: 0; }
@@ -237,7 +233,7 @@ aside {
 .rw-hero .rw-rule { width: 64px; height: 3px; background: $rw-red; margin: 1.1rem 0; }
 .rw-hero .rw-lede {
   font-family: "Newsreader", Georgia, serif; font-size: 1.2rem; line-height: 1.5;
-  color: #55493d; max-width: 34em; margin: 0 0 1.5rem;
+  color: #54483b; max-width: 34em; margin: 0 0 1.5rem;
 }
 .rw-hero .rw-lede em { color: $rw-ink; font-style: italic; }
 .rw-hero .rw-hero-art { display: flex; align-items: center; justify-content: center; }
@@ -280,7 +276,7 @@ aside {
 .rw-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
 .rw-gallery figure { margin: 0; }
 .rw-gallery .rw-tile {
-  border: 1px solid $rw-border; border-radius: .5rem; background: #fff;
+  border: 1px solid $rw-border; border-radius: .5rem; background: $rw-bg;
   aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
   padding: 1rem; overflow: hidden;
 }
@@ -326,7 +322,7 @@ aside {
 
 // ── navbar dropdown (packages switcher) — styled, not the default BS box ─────
 .navbar .dropdown-menu {
-  background: #fff;
+  background: $rw-bg;
   border: 1px solid $rw-border;
   border-radius: .5rem;
   padding: .45rem;
@@ -349,13 +345,10 @@ aside {
 .navbar .dropdown-divider { margin: .35rem .2rem; border-top-color: $rw-border; }
 
 // ── page eyebrow on article / reference headers ──────────────────────────────
-.template-article .page-header,
 .template-reference-topic .page-header,
 .template-reference-index .page-header { position: relative; }
-.template-article .page-header::before { content: "Article"; }
 .template-reference-topic .page-header::before { content: "Reference"; }
 .template-reference-index .page-header::before { content: "Reference"; }
-.template-article .page-header::before,
 .template-reference-topic .page-header::before,
 .template-reference-index .page-header::before {
   display: block;
@@ -384,3 +377,66 @@ aside {
 .template-article-index main.col-md-9 { flex: 0 0 100%; max-width: 100%; }
 .template-reference-index aside.col-md-3,
 .template-article-index aside.col-md-3 { display: none; }
+
+// Keep the navigation and reference pages independent of the article typography.
+.template-article main {
+  font: 1.16rem/1.52 "Newsreader", Georgia, serif;
+  color: #3a3128;
+  p, li { line-height: inherit; }
+  p, ul, ol { max-width: 68ch; }
+  .page-header {
+    min-height: 0;
+    padding-bottom: .8rem;
+    margin-bottom: 1.3rem;
+    border-bottom: 2px solid $rw-ink;
+    .logo { display: none; }
+    h1 { color: $rw-ink; font-size: clamp(2rem, 4vw, 2.9rem); margin-bottom: .5rem; }
+    .author, .date, .dont-index { font: .92rem/1.35 "Source Sans 3", sans-serif; }
+  }
+  h2 {
+    color: $rw-ink;
+    font-size: 1.55rem;
+    border-top: 1px solid $rw-border;
+    padding-top: 1rem;
+    margin: 1.9rem 0 .65rem;
+  }
+  h3 { font-size: 1.28rem; margin: 1.45rem 0 .55rem; }
+  table, figcaption, summary { font: 1rem/1.4 "Source Sans 3", sans-serif; }
+  .rw-aim {
+    width: 100%;
+    margin: 0 0 1.6rem;
+    border-collapse: collapse;
+    tr { border-bottom: 1px solid $rw-border; }
+    th, td { text-align: left; vertical-align: top; padding: .65rem 0; }
+    th { width: 10rem; padding-right: 1rem; font-weight: 400; color: $rw-muted; }
+    code { display: inline-block; max-width: 100%; }
+    @media (max-width: 575px) {
+      th, td { display: block; width: auto; }
+      th { padding-bottom: .15rem; color: $rw-red; }
+      td { padding-top: 0; }
+    }
+  }
+  .page-header:has(+ .rw-aim) { margin-bottom: .15rem; }
+  table.table { border-block: 1px solid $rw-ink; }
+  a code { color: inherit; }
+  .table th, .table td { padding: .35rem .45rem; border-color: $rw-border; }
+  .table th { color: $rw-ink; border-bottom: 1px solid $rw-ink; }
+  code { background: transparent; padding: 0; font-size: .84em; overflow-wrap: anywhere; }
+  div.sourceCode { margin-inline: 0; }
+  div.sourceCode:has(+ pre), div.sourceCode:has(+ pre) pre { margin-bottom: 0; }
+  div.sourceCode + pre { margin-top: 0; border-top: 1px solid $rw-border; }
+  pre {
+    font-variant-ligatures: none;
+    background: rgba($rw-ink, .035);
+    border: 0;
+    border-radius: 0;
+    padding: .7rem .85rem;
+    font-size: .9rem;
+    line-height: 1.5;
+    code { color: $rw-ink; font-size: inherit; }
+    code span { color: $rw-ink !important; }
+    code span.co, code span.do { color: $rw-muted !important; font-style: normal; }
+    code span.st, a:hover { color: $rw-red !important; }
+    a { text-decoration-color: $rw-border; }
+  }
+}

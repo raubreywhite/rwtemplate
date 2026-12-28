@@ -9,23 +9,23 @@ template:
   # Fonts are auto-imported from Google by bslib; colours flow into the SCSS.
   bslib:
     primary: "#8a1c1c"          # brand red — links, accents, active states
-    bg: "#ffffff"               # white page background
+    bg: "#f5f0e7"               # rwhite.no paper
     fg: "#231c16"               # warm ink
     base_font: { google: "Source Sans 3" }
     heading_font: { google: "Newsreader" }
     code_font: { google: "IBM Plex Mono" }
     headings-font-weight: 600
-    link-color: "#231c16"
-    link-hover-color: "#8a1c1c"
+    link-color: "#8a1c1c"
+    link-hover-color: "#6f1414"
     # Bootstrap variable overrides (applied BEFORE Bootstrap by bslib).
-    border-color: "#e8e1d6"
+    border-color: "#dcceb8"
     border-radius: "0.3rem"
     border-radius-lg: "0.45rem"
-    navbar-light-color: "rgba(35,28,22,.72)"
-    navbar-light-hover-color: "#8a1c1c"
-    navbar-light-active-color: "#8a1c1c"
-    navbar-light-brand-color: "#231c16"
-    navbar-light-brand-hover-color: "#231c16"
+    navbar-light-color: "#f5f0e7"
+    navbar-light-hover-color: "#ffffff"
+    navbar-light-active-color: "#ffffff"
+    navbar-light-brand-color: "#f5f0e7"
+    navbar-light-brand-hover-color: "#ffffff"
     # Custom CSS rules live in inst/pkgdown/extra.scss (applied AFTER Bootstrap).
 
 navbar:
