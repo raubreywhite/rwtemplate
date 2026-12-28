@@ -393,11 +393,18 @@ aside {
     h1 { color: $rw-ink; font-size: clamp(2rem, 4vw, 2.9rem); margin-bottom: .5rem; }
     .author, .date, .dont-index { font: .92rem/1.35 "Source Sans 3", sans-serif; }
   }
+  counter-reset: article-section;
+  &:has(.level2 ~ .level2, > h2 ~ h2):not(:has(.header-section-number)) h2::before {
+    counter-increment: article-section;
+    content: counter(article-section) ". ";
+  }
   h2 {
-    color: $rw-ink;
-    font-size: 1.55rem;
+    color: $rw-red;
+    font: 500 .94rem/1.35 "IBM Plex Mono", monospace;
+    text-transform: uppercase;
+    letter-spacing: .065em;
     border-top: 1px solid $rw-border;
-    padding-top: 1rem;
+    padding-top: .8rem;
     margin: 1.9rem 0 .65rem;
   }
   h3 { font-size: 1.28rem; margin: 1.45rem 0 .55rem; }
@@ -407,12 +414,13 @@ aside {
     margin: 0 0 1.6rem;
     border-collapse: collapse;
     tr { border-bottom: 1px solid $rw-border; }
-    th, td { text-align: left; vertical-align: top; padding: .65rem 0; }
-    th { width: 10rem; padding-right: 1rem; font-weight: 400; color: $rw-muted; }
+    tr:first-child { background-color: rgba($rw-ink, .07); }
+    th, td { text-align: left; vertical-align: top; padding: .75rem; }
+    th { width: 10rem; font-weight: 400; color: $rw-red; }
     code { display: inline-block; max-width: 100%; }
     @media (max-width: 575px) {
       th, td { display: block; width: auto; }
-      th { padding-bottom: .15rem; color: $rw-red; }
+      th { padding-bottom: .15rem; }
       td { padding-top: 0; }
     }
   }
@@ -420,6 +428,7 @@ aside {
   table.table { border-block: 1px solid $rw-ink; }
   a code { color: inherit; }
   .table th, .table td { padding: .35rem .45rem; border-color: $rw-border; }
+  .table thead > tr > * { background-color: rgba($rw-ink, .07); }
   .table th { color: $rw-ink; border-bottom: 1px solid $rw-ink; }
   code { background: transparent; padding: 0; font-size: .84em; overflow-wrap: anywhere; }
   div.sourceCode { margin-inline: 0; }
@@ -427,7 +436,7 @@ aside {
   div.sourceCode + pre { margin-top: 0; border-top: 1px solid $rw-border; }
   pre {
     font-variant-ligatures: none;
-    background: rgba($rw-ink, .035);
+    background: rgba($rw-ink, .04);
     border: 0;
     border-radius: 0;
     padding: .7rem .85rem;
