@@ -424,6 +424,11 @@ aside {
     }
   }
   .page-header:has(+ .rw-aim) { margin-bottom: .15rem; }
+  .rw-aim + h2,
+  .rw-aim + .level2 > h2:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
   table.table { border-block: 1px solid $rw-ink; }
   a code { color: inherit; }
   .table th, .table td { padding: .35rem .45rem; border-color: $rw-border; }
