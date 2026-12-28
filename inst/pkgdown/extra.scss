@@ -414,7 +414,6 @@ aside {
     margin: 0 0 1.6rem;
     border-collapse: collapse;
     tr { border-bottom: 1px solid $rw-border; }
-    tr:first-child { background-color: rgba($rw-ink, .07); }
     th, td { text-align: left; vertical-align: top; padding: .75rem; }
     th { width: 10rem; font-weight: 400; color: $rw-red; }
     code { display: inline-block; max-width: 100%; }

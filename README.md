@@ -4,7 +4,7 @@ The shared pkgdown template uses the rwhite.no colours, navigation bar and foote
 
 Articles use one reading column. Newsreader sets the title and prose. Source Sans 3 sets the notes and tables. IBM Plex Mono sets the code. The template numbers top-level sections when an article has several. Thin rules separate them. The source link and table of contents stay available.
 
-Start the first paragraph with **What you’ll learn** and the learning goal. Follow it with any labelled lists of functions. Use a bold label and inline code for the names. The template puts the aim and the lists in a table. It shades the aim and the column headings of article tables. Without JavaScript, the original paragraphs remain visible.
+Start the first paragraph with **What you’ll learn** and the learning goal. Follow it with any labelled lists of functions. Use a bold label and inline code for the names. The template puts the aim and the lists in a table. Only column headings receive shading. The article overview has no column headings. Without JavaScript, the original paragraphs remain visible.
 
 ## Use it in a package
 
