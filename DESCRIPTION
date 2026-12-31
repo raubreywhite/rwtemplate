@@ -1,6 +1,6 @@
 Package: rwtemplate
 Title: Shared pkgdown House Style for the rwhite.no R Packages
-Version: 2026.12.28
+Version: 2026.12.31
 Authors@R: c(
   person(c("Richard","Aubrey"), "White", email = "hello@rwhite.no", role = c("aut", "cre"),
     comment = c(ORCID = "0000-0002-6747-1726"))

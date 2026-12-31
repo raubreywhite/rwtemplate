@@ -1,3 +1,7 @@
+# Version 2026.12.31
+
+- The shared workflow calls the workflow of checkit, with the same inputs.
+
 # Version 2026.12.28
 
 - Matched the page, navigation and link colours to rwhite.no.

@@ -98,7 +98,7 @@ To limit the words of other text files, set `word-limits` in the caller:
         inst/templates/report.md: 900
 ```
 
-The step and its test, `dev/lint-gate/check_words.py`, are the same text in pptemplate, cstemplate and rwtemplate. Change all three together.
+[checkit](https://github.com/raubreywhite/checkit) holds the checks and the jobs, and `.github/workflows/r-package.yml` calls them. Change a check there. GitHub checks that each push that changes the package has a new version. `checkit::certify()` runs `R CMD check` on your computer, so that GitHub can skip it.
 
 ## Lineage
 
